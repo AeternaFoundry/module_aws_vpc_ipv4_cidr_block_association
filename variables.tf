@@ -8,6 +8,9 @@ Optional:
     - ipv4_ipam_pool_id
     - ipv4_netmask_length
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -16,6 +19,10 @@ EOT
     ipv4_ipam_pool_id   = optional(string)
     ipv4_netmask_length = optional(number)
     region              = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
